@@ -65,7 +65,7 @@ const Problem = () => {
                 <div className="grid md:grid-cols-3 gap-8 md:gap-8 mt-4">
                     {problems.map((problem, index) => (
                         <Reveal key={index} delay={index * 0.2} width="100%">
-                            <div className="group relative">
+                            <div className="group relative pt-10">
                                 {/* Sticky Card Layout */}
                                 <div
                                     className={`rounded-xl p-8 min-h-[280px] relative transition-transform duration-300 hover:-translate-y-2 shadow-sm ${getColorStyles(problem.color)}`}
