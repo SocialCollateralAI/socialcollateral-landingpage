@@ -3,6 +3,7 @@ import step1 from '../assets/step1.png';
 import step2 from '../assets/step2.png';
 import step3 from '../assets/step3.png';
 import step4 from '../assets/step4.png';
+import { Reveal } from './Reveal';
 
 const HowItWorks = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -81,9 +82,11 @@ const HowItWorks = () => {
                     </div>
 
                     <div className="text-right">
-                        <h2 className="text-4xl md:text-5xl font-semibold mb-4 text-gray-900 tracking-tight">
-                            How It <span className="text-primary-600">Works</span>
-                        </h2>
+                        <Reveal width="100%">
+                            <h2 className="text-4xl md:text-5xl font-semibold mb-4 text-gray-900 tracking-tight">
+                                How It <span className="text-primary-600">Works</span>
+                            </h2>
+                        </Reveal>
                         {/* <p className="text-gray-500 text-lg max-w-xl ml-auto leading-relaxed">
                             Sederhanakan proses analisis kredit Anda dalam empat langkah mudah.
                         </p> */}
@@ -91,61 +94,63 @@ const HowItWorks = () => {
                 </div>
 
                 <div className="relative">
-                    {/* Minimalist Split Card */}
-                    <div className={`group relative rounded-[2.5rem] bg-white border-2 overflow-hidden min-h-[550px] flex flex-col md:flex-row transition-all duration-500 shadow-xl shadow-gray-100/50 ${styles.border}`}>
+                    <Reveal width="100%" delay={0.2}>
+                        {/* Minimalist Split Card */}
+                        <div className={`group relative rounded-3xl md:rounded-[2.5rem] bg-white border-2 overflow-hidden flex flex-col md:flex-row transition-all duration-500 shadow-xl shadow-gray-100/50 ${styles.border}`}>
 
-                        {/* Left Content */}
-                        <div className="w-full md:w-[45%] p-10 md:p-14 flex flex-col justify-center relative z-10">
-                            <div className="space-y-8">
-                                {/* Animated Step Indicator */}
-                                <div className="flex items-center gap-4">
-                                    <div className={`h-px w-12 ${styles.bg}`}></div>
-                                    <span className={`text-sm font-semibold tracking-wider uppercase ${styles.text}`}>
-                                        Step 0{currentIndex + 1}
-                                    </span>
-                                </div>
+                            {/* Left Content */}
+                            <div className="w-full md:w-[45%] p-8 md:p-14 flex flex-col justify-center relative z-10 order-2 md:order-1">
+                                <div className="space-y-8">
+                                    {/* Animated Step Indicator */}
+                                    <div className="flex items-center gap-4">
+                                        <div className={`h-px w-12 ${styles.bg}`}></div>
+                                        <span className={`text-sm font-semibold tracking-wider uppercase ${styles.text}`}>
+                                            Step 0{currentIndex + 1}
+                                        </span>
+                                    </div>
 
-                                <div className="space-y-4">
-                                    <h3
-                                        key={`title-${currentIndex}`}
-                                        className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight animate-slide-up"
-                                    >
-                                        {steps[currentIndex].title}
-                                    </h3>
-                                    <p
-                                        key={`desc-${currentIndex}`}
-                                        className="text-gray-500 text-lg leading-relaxed animate-fade-in delay-75"
-                                    >
-                                        {steps[currentIndex].description}
-                                    </p>
+                                    <div className="space-y-4">
+                                        <h3
+                                            key={`title-${currentIndex}`}
+                                            className="text-3xl md:text-5xl font-bold text-gray-900 leading-tight animate-slide-up"
+                                        >
+                                            {steps[currentIndex].title}
+                                        </h3>
+                                        <p
+                                            key={`desc-${currentIndex}`}
+                                            className="text-gray-500 text-lg leading-relaxed animate-fade-in delay-75"
+                                        >
+                                            {steps[currentIndex].description}
+                                        </p>
+                                    </div>
                                 </div>
+                            </div>
+
+                            {/* Right Image - Edge to Edge */}
+                            <div className="w-full md:w-[55%] relative h-[250px] md:h-auto min-h-[250px] md:min-h-[550px] overflow-hidden flex items-center justify-center bg-gray-100/50 order-1 md:order-2">
+                                <img
+                                    key={currentIndex}
+                                    src={steps[currentIndex].image}
+                                    alt={steps[currentIndex].title}
+                                    className="w-full h-full object-contain p-6 transform transition-transform duration-500 hover:scale-105"
+                                />
                             </div>
                         </div>
 
-                        {/* Right Image - Edge to Edge */}
-                        <div className="w-full md:w-[55%] relative h-[400px] md:h-auto overflow-hidden flex items-center justify-center bg-gray-100/50">
-                            <img
-                                key={currentIndex}
-                                src={steps[currentIndex].image}
-                                alt={steps[currentIndex].title}
-                                className="w-full h-full object-contain p-6 transform transition-transform duration-500 hover:scale-105"
-                            />
+                        {/* Mobile Navigation (dots only) */}
+                        <div className="flex md:hidden justify-center gap-3 mt-8">
+                            {steps.map((_, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => setCurrentIndex(idx)}
+                                    className={`h-2 rounded-full transition-all duration-300 ${idx === currentIndex
+                                        ? `w-8 ${styles.bg}`
+                                        : 'w-2 bg-gray-200'
+                                        }`}
+                                />
+                            ))}
                         </div>
-                    </div>
-
-                    {/* Mobile Navigation (dots only) */}
-                    <div className="flex md:hidden justify-center gap-3 mt-8">
-                        {steps.map((step, idx) => (
-                            <button
-                                key={idx}
-                                onClick={() => setCurrentIndex(idx)}
-                                className={`h-2 rounded-full transition-all duration-300 ${idx === currentIndex
-                                    ? `w-8 ${styles.bg}`
-                                    : 'w-2 bg-gray-200'
-                                    }`}
-                            />
-                        ))}
-                    </div>
+                    </Reveal>
                 </div>
             </div>
 
